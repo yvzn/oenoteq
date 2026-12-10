@@ -54,6 +54,7 @@ jobs:
   android:
     needs: release
     runs-on: ubuntu-latest
+    environment: production
     permissions:
       contents: write
     env:
