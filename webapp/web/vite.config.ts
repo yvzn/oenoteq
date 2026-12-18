@@ -20,7 +20,7 @@ export default defineConfig({
         // Fold the Workbox runtime into sw.js: the separate workbox-<hash>.js is behind Easy Auth (401 without a session), so an update check with an expired session would fail.
         inlineWorkboxRuntime: true,
         // Auth routes are served by Easy Auth, not the SPA, so navigations to them must bypass the index.html fallback.
-        navigateFallbackDenylist: [/^\/\.auth\//],
+        navigateFallbackDenylist: [/^\/\.auth\//, /^\/export$/],
       },
       manifest: {
         name: 'Oenoteq – Wine Cellar Tracker',
@@ -54,12 +54,12 @@ export default defineConfig({
     // Skip the proxy for HTML navigations (e.g. /wines/new) so they fall
     // through to the SPA's index.html instead of hitting the backend.
     proxy: Object.fromEntries(
-      ['/wines', '/appellations', '/producers', '/meals', '/consumptions', '/meal-pairings', '/search', '/health'].map((path) => [
+      ['/wines', '/appellations', '/producers', '/meals', '/consumptions', '/meal-pairings', '/search', '/health', '/export'].map((path) => [
         path,
         {
           target: 'http://localhost:8080',
           bypass(req: import('http').IncomingMessage) {
-            if (req.headers.accept?.includes('text/html')) return '/index.html'
+            if (req.url !== '/export' && req.headers.accept?.includes('text/html')) return '/index.html'
           },
         },
       ]),

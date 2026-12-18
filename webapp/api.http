@@ -269,3 +269,6 @@ GET {{baseUrl}}/search
 ### Search: sorted (sort_by: producer/appellation/millesime/status, sort_dir: asc/desc; defaults to appellation/asc; ties break on producer name then id; millesime nulls (NV) always sort last)
 GET {{baseUrl}}/search?sort_by=millesime&sort_dir=desc
 
+
+### Export the whole cellar as one SQLite file (attachment cellar-<date>.db; consistent copy via VACUUM INTO, no -wal/-shm). Same format the Android app imports.
+GET {{baseUrl}}/export

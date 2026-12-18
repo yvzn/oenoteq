@@ -104,6 +104,7 @@ func writeError(w http.ResponseWriter, status int, code string) {
 // specificity, so the API routes above always win over the "/" catch-all.
 func (h *Handler) Register(mux *http.ServeMux, spa http.Handler) {
 	mux.HandleFunc("GET /health", h.Health)
+	mux.HandleFunc("GET /export", h.ExportDatabase)
 	mux.HandleFunc("POST /appellations", h.CreateAppellation)
 	mux.HandleFunc("GET /appellations", h.ListAppellations)
 	mux.HandleFunc("PUT /appellations/{id}", h.UpdateAppellation)

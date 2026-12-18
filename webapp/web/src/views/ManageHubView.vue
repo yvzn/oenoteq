@@ -28,6 +28,17 @@ const links = [
             <p class="text-muted mt-0.5 text-sm">{{ t(`manage.${link.area}.description`) }}</p>
           </RouterLink>
         </li>
+        <li>
+          <a
+            href="/export"
+            download
+            data-testid="manage-export"
+            class="border-line bg-parchment-raised hover:border-bordeaux block rounded-lg border px-4 py-3 transition-colors"
+          >
+            <p class="text-ink text-sm font-semibold">{{ t('manage.export.label') }}</p>
+            <p class="text-muted mt-0.5 text-sm">{{ t('manage.export.description') }}</p>
+          </a>
+        </li>
       </ul>
     </div>
   </section>
