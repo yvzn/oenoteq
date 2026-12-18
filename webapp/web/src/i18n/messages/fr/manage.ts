@@ -39,6 +39,7 @@ export default {
       },
     },
     mealPairings: { label: 'Accords mets-vin', description: 'Associer des vins à des plats.' },
+    export: { label: 'Exporter la cave', description: 'Télécharger toute la cave dans un fichier SQLite.' },
     common: {
       loading: 'Chargement…',
       formLoadError: 'Impossible de charger : {error}',

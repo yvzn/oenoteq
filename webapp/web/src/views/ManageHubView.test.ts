@@ -68,4 +68,13 @@ describe('ManageHubView', () => {
 
     expect(wrapper.text()).toContain('Producteurs')
   })
+
+  it('offers the cellar export as a download of /export', async () => {
+    const { wrapper } = await mountAt('/manage')
+
+    const exportLink = wrapper.get('[data-testid="manage-export"]')
+    expect(exportLink.text()).toContain('Export cellar')
+    expect(exportLink.attributes('href')).toBe('/export')
+    expect(exportLink.attributes('download')).toBeDefined()
+  })
 })

@@ -39,6 +39,7 @@ export default {
       },
     },
     mealPairings: { label: 'Meal pairings', description: 'Pair Wines with Meals.' },
+    export: { label: 'Export cellar', description: 'Download the whole cellar as one SQLite file.' },
     common: {
       loading: 'Loading…',
       formLoadError: "Couldn't load: {error}",
