@@ -40,9 +40,12 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release")
+            // R8 disabled: with packageScope it produced an APK that crashed at startup
+            // (IllegalAccessError: kotlin.collections.g extended by ur, in
+            // androidx.startup.InitializationProvider). Re-enable only with keep rules
+            // and a test on a real device.
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = false
             }
         }
     }
