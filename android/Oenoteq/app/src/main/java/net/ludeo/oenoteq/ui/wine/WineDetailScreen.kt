@@ -159,8 +159,8 @@ private fun WineHeader(wine: WineWithNames, state: WineDetailState, onAdjust: ()
 private fun SuggestedMeals(state: WineDetailState, onEditPairings: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         SectionTitle(R.string.wine_detail_suggested_meals, Modifier.weight(1f))
-        TextButton(onClick = onEditPairings, modifier = Modifier.testTag("edit-pairings")) {
-            Text(stringResource(R.string.wine_detail_manage_pairings))
+        IconButton(onClick = onEditPairings, modifier = Modifier.testTag("edit-pairings")) {
+            Icon(Icons.Outlined.Edit, stringResource(R.string.wine_detail_manage_pairings))
         }
     }
     if (state.suggestedMeals.isEmpty()) {
