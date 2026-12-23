@@ -8,7 +8,8 @@ data class SearchFilters(
     val appellationId: Long? = null,
     val color: WineColor? = null,
     val readyNow: Boolean = false,
+    val includeEmpty: Boolean = false,
 ) : Serializable {
     val activeCount: Int
-        get() = listOf(mealId != null, appellationId != null, color != null, readyNow).count { it }
+        get() = listOf(mealId != null, appellationId != null, color != null, readyNow, includeEmpty).count { it }
 }

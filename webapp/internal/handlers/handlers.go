@@ -827,6 +827,7 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 	filters.WineFilters = wineFilters
 
 	filters.ReadyNow = q.Get("ready_now") == "true"
+	filters.IncludeEmpty = q.Get("include_empty") == "true"
 
 	filters.SortBy = q.Get("sort_by")
 	if filters.SortBy == "" {

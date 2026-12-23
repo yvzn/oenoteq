@@ -48,7 +48,7 @@ function comparator(sort: WineSort): (a: Row, b: Row) => number {
 }
 
 // The server's search (`SearchWines`), run over the local copy: only wines in
-// stock, filters ANDed, Garde Status computed now, names joined from the local
+// stock (unless includeEmpty), filters ANDed, Garde Status computed now, names joined from the local
 // reference data. Must stay in step with the Go implementation — both are
 // proven against testdata/search-fixtures.json.
 export function searchLocalWines(
@@ -64,7 +64,7 @@ export function searchLocalWines(
 
   const rows: Row[] = []
   for (const w of data.wines) {
-    if (w.quantity <= 0) continue
+    if (w.quantity <= 0 && !filters.includeEmpty) continue
     if (filters.appellationId !== null && w.appellation_id !== filters.appellationId) continue
     if (filters.color !== null && w.color !== filters.color) continue
     if (filters.mealId !== null && !pairedWith(w.appellation_id, w.color, filters.mealId)) continue

@@ -127,7 +127,7 @@ fun CellarScreen(
             filters = state.filters,
             appellations = state.appellations,
             meals = state.meals,
-            showReadyNow = true,
+            showCellarOnlyFilters = true,
             count = viewModel::count,
             showLabel = { pluralStringResource(R.plurals.filters_show_wines, it, it) },
             onApply = { next -> fromTop { viewModel.updateFilters(next) } },

@@ -54,6 +54,7 @@ class CellarSearchTest {
                 appellationId = case.longOrNull("appellation_id"),
                 color = case["color"]?.let { color(it.jsonPrimitive.content) },
                 readyNow = case["ready_now"]?.jsonPrimitive?.boolean ?: false,
+                includeEmpty = case["include_empty"]?.jsonPrimitive?.boolean ?: false,
             )
             val sort = WineSort(
                 sortBy = case["sort_by"]?.let { SortBy.valueOf(it.jsonPrimitive.content.uppercase()) } ?: SortBy.APPELLATION,

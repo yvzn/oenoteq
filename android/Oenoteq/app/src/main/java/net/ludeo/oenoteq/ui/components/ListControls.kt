@@ -114,7 +114,7 @@ fun FiltersSheet(
     filters: SearchFilters,
     appellations: List<NamedItem>,
     meals: List<NamedItem>,
-    showReadyNow: Boolean,
+    showCellarOnlyFilters: Boolean,
     count: (SearchFilters) -> Int,
     showLabel: @Composable (Int) -> String,
     onApply: (SearchFilters) -> Unit,
@@ -191,7 +191,7 @@ fun FiltersSheet(
                     )
                 }
             }
-            if (showReadyNow) {
+            if (showCellarOnlyFilters) {
                 Row(
                     Modifier.fillMaxWidth().selectable(
                         selected = draft.readyNow,
@@ -202,6 +202,17 @@ fun FiltersSheet(
                 ) {
                     Text(stringResource(R.string.filters_ready_now), Modifier.weight(1f))
                     Switch(checked = draft.readyNow, onCheckedChange = null)
+                }
+                Row(
+                    Modifier.fillMaxWidth().selectable(
+                        selected = draft.includeEmpty,
+                        role = Role.Switch,
+                        onClick = { draft = draft.copy(includeEmpty = !draft.includeEmpty) },
+                    ).testTag("filter-include-empty"),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(R.string.filters_include_empty), Modifier.weight(1f))
+                    Switch(checked = draft.includeEmpty, onCheckedChange = null)
                 }
             }
             Button(

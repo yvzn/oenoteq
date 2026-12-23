@@ -1164,8 +1164,10 @@ func wineFiltersSQL(f WineFilters) (string, []interface{}, error) {
 type SearchFilters struct {
 	WineFilters
 	ReadyNow bool
-	SortBy   string
-	SortDir  string
+	// IncludeEmpty lists wines whose quantity is zero too.
+	IncludeEmpty bool
+	SortBy       string
+	SortDir      string
 }
 
 func validateSort(sortBy, sortDir string) error {
@@ -1253,8 +1255,11 @@ func (d *DB) SearchWines(ctx context.Context, f SearchFilters) ([]WineSearchResu
 		FROM wine
 		JOIN producer ON producer.id = wine.producer_id
 		JOIN appellation ON appellation.id = wine.appellation_id
-		WHERE wine.quantity > 0
+		WHERE 1 = 1
 	`
+	if !f.IncludeEmpty {
+		query += " AND wine.quantity > 0"
+	}
 	filterSQL, args, err := wineFiltersSQL(f.WineFilters)
 	if err != nil {
 		return nil, err

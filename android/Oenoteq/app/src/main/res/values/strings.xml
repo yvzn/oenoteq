@@ -94,6 +94,7 @@
     <string name="filters_any_appellation">Any appellation</string>
     <string name="filters_any_color">Any color</string>
     <string name="filters_ready_now">Ready now</string>
+    <string name="filters_include_empty">Include wines without quantity</string>
     <string name="filters_clear">Clear filters</string>
     <string name="filters_show_none">No match</string>
     <plurals name="filters_show_wines">

@@ -15,18 +15,19 @@ describe('filtersToQueryParams', () => {
 
   it('combines meal, appellation, color and ready_now params together (AND semantics)', () => {
     expect(
-      filtersToQueryParams({ mealId: 1, appellationId: 2, color: 'rouge', readyNow: true }),
+      filtersToQueryParams({ mealId: 1, appellationId: 2, color: 'rouge', readyNow: true, includeEmpty: true }),
     ).toEqual({
       meal_id: '1',
       appellation_id: '2',
       color: 'rouge',
       ready_now: 'true',
+      include_empty: 'true',
     })
   })
 
   it('omits ready_now when false', () => {
     expect(
-      filtersToQueryParams({ mealId: null, appellationId: null, color: null, readyNow: false }),
+      filtersToQueryParams({ mealId: null, appellationId: null, color: null, readyNow: false, includeEmpty: false }),
     ).toEqual({})
   })
 })
@@ -43,8 +44,9 @@ describe('queryParamsToFilters', () => {
         appellation_id: '2',
         color: 'blanc',
         ready_now: 'true',
+        include_empty: 'true',
       }),
-    ).toEqual({ mealId: 1, appellationId: 2, color: 'blanc', readyNow: true })
+    ).toEqual({ mealId: 1, appellationId: 2, color: 'blanc', readyNow: true, includeEmpty: true })
   })
 
   it('ignores a non-numeric id', () => {
@@ -60,7 +62,7 @@ describe('queryParamsToFilters', () => {
   })
 
   it('round-trips filters through query params without loss', () => {
-    const filters = { mealId: 3, appellationId: 4, color: 'rose' as const, readyNow: true }
+    const filters = { mealId: 3, appellationId: 4, color: 'rose' as const, readyNow: true, includeEmpty: true }
     expect(queryParamsToFilters(filtersToQueryParams(filters))).toEqual(filters)
   })
 })

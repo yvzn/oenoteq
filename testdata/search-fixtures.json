@@ -1,5 +1,5 @@
 {
-  "_comment": "Shared by the Go search tests (internal/handlers) and the TypeScript local search tests (web/src/domain). garde_*_offset is relative to the current year so Garde Status stays stable over time. Names exercise binary ordering: uppercase < lowercase < accented. Wine 10 has quantity 0 and never appears.",
+  "_comment": "Shared by the Go search tests (internal/handlers) and the TypeScript local search tests (web/src/domain). garde_*_offset is relative to the current year so Garde Status stays stable over time. Names exercise binary ordering: uppercase < lowercase < accented. Wine 10 has quantity 0 and only appears with include_empty.",
   "appellations": [
     { "id": 1, "name": "Chinon" },
     { "id": 2, "name": "Sancerre" },
@@ -50,6 +50,7 @@
     { "name": "appellation filter excludes quantity zero", "appellation_id": 1, "expected": [1, 12, 2, 7, 9, 11] },
     { "name": "color filter", "color": "blanc", "expected": [6, 4, 3] },
     { "name": "color filter across appellations", "color": "rouge", "expected": [1, 12, 2, 7, 9, 11, 8] },
+    { "name": "include empty adds wine 10, whose quantity is 0", "appellation_id": 1, "include_empty": true, "expected": [1, 12, 2, 7, 9, 10, 11] },
     { "name": "ready now keeps only ready, never unassessed", "ready_now": true, "expected": [1, 12, 2, 9, 6, 8] },
     { "name": "ready now with an unassessed-only color matches nothing", "color": "rose", "ready_now": true, "expected": [] },
     { "name": "meal filter matches paired appellation and color", "meal_id": 1, "expected": [5, 1, 12, 2, 7, 9, 11] },

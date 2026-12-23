@@ -45,6 +45,7 @@ type searchFixtures struct {
 		AppellationID *int   `json:"appellation_id"`
 		Color         string `json:"color"`
 		ReadyNow      bool   `json:"ready_now"`
+		IncludeEmpty  bool   `json:"include_empty"`
 		SortBy        string `json:"sort_by"`
 		SortDir       string `json:"sort_dir"`
 		Expected      []int  `json:"expected"`
@@ -134,6 +135,9 @@ func TestSearchMatchesSharedFixtures(t *testing.T) {
 			}
 			if c.ReadyNow {
 				q.Set("ready_now", "true")
+			}
+			if c.IncludeEmpty {
+				q.Set("include_empty", "true")
 			}
 			if c.SortBy != "" {
 				q.Set("sort_by", c.SortBy)

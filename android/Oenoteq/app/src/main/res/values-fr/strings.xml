@@ -99,6 +99,7 @@
     <string name="filters_any_appellation">Toutes les appellations</string>
     <string name="filters_any_color">Toutes les couleurs</string>
     <string name="filters_ready_now">À boire maintenant</string>
+    <string name="filters_include_empty">Inclure les vins sans quantité</string>
     <string name="filters_clear">Effacer les filtres</string>
     <string name="filters_show_none">Aucun résultat</string>
     <plurals name="filters_show_wines">
