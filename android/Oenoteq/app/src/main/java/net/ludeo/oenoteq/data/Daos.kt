@@ -175,7 +175,8 @@ interface WineDao {
     @Query(
         """
         SELECT id, millesime, appellation_id AS appellationId, producer_id AS producerId, color,
-            garde_debut AS gardeDebut, garde_fin AS gardeFin, quantity
+            garde_debut AS gardeDebut, garde_fin AS gardeFin, quantity,
+            created_at AS createdAt
         FROM wine
         """,
     )

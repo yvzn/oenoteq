@@ -12,6 +12,7 @@ data class CellarWine(
     val gardeDebut: Int?,
     val gardeFin: Int?,
     val quantity: Int,
+    val createdAt: Long = 0,
 )
 
 data class MealPairing(val appellationId: Long, val color: WineColor, val mealId: Long)

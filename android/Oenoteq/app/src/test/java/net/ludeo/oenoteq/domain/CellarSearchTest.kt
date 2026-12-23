@@ -77,6 +77,22 @@ class CellarSearchTest {
         assertEquals(GardeStatus.READY, result.gardeStatus)
     }
 
+    @Test
+    fun `created_at sort orders by creation time, ties by id`() {
+        fun wine(id: Long, createdAt: Long) = CellarWine(id, 2020, 1, 1, WineColor.ROUGE, null, null, 1, createdAt)
+        val sample = CellarSearchData(
+            wines = listOf(wine(1, 300), wine(2, 100), wine(3, 100)),
+            producers = data.producers,
+            appellations = data.appellations,
+            pairings = emptyList(),
+        )
+
+        fun ids(dir: SortDir) = searchCellar(sample, SearchFilters(), WineSort(SortBy.CREATED_AT, dir), year).map { it.id }
+
+        assertEquals(listOf(2L, 3L, 1L), ids(SortDir.ASC))
+        assertEquals(listOf(1L, 3L, 2L), ids(SortDir.DESC))
+    }
+
     private fun named(key: String) = fixtures.getValue(key).jsonArray.map { it.jsonObject }
         .map { NamedItem(it.long("id"), it.string("name")) }
 
