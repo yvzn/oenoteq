@@ -33,6 +33,7 @@ data class WineListItem(
     val gardeFin: Int?,
     val quantity: Int,
     val gardeStatus: GardeStatus,
+    val createdAt: Long = 0,
 )
 
 /**
@@ -62,6 +63,7 @@ fun searchCellar(data: CellarSearchData, filters: SearchFilters, sort: WineSort,
                 gardeFin = w.gardeFin,
                 quantity = w.quantity,
                 gardeStatus = gardeStatus(w.gardeDebut, w.gardeFin, currentYear),
+                createdAt = w.createdAt,
             )
         }
         .filter { !filters.readyNow || it.gardeStatus == GardeStatus.READY }
@@ -80,6 +82,8 @@ private fun comparator(sort: WineSort): Comparator<WineListItem> {
             .then(byProducerThenId)
         SortBy.MILLESIME -> Comparator<WineListItem> { a, b -> compareNullsLast(a.millesime, b.millesime, sign) }
             .then(byProducerThenId)
+        SortBy.CREATED_AT -> Comparator<WineListItem> { a, b -> a.createdAt.compareTo(b.createdAt) * sign }
+            .thenComparator { a, b -> a.id.compareTo(b.id) * sign }
         SortBy.STATUS -> Comparator<WineListItem> { a, b -> a.gardeStatus.compareTo(b.gardeStatus) * sign }
             .thenComparator { a, b -> compareNullsLast(a.gardeDebut, b.gardeDebut, sign) }
             .then(byProducerThenId)

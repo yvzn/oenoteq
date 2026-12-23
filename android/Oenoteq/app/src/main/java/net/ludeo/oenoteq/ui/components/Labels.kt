@@ -91,6 +91,7 @@ fun SortBy.label(): Int = when (this) {
     SortBy.APPELLATION -> R.string.label_appellation
     SortBy.MILLESIME -> R.string.label_millesime
     SortBy.STATUS -> R.string.label_status
+    SortBy.CREATED_AT -> R.string.sort_created_at
 }
 
 @StringRes

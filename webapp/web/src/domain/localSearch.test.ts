@@ -67,3 +67,18 @@ describe('searchLocalWines results', () => {
     expect(first).not.toHaveProperty('consumption_history')
   })
 })
+
+describe('searchLocalWines sorted by created_at', () => {
+  const sortedIds = (sortDir: SortDir) =>
+    searchLocalWines(
+      { ...data, wines: [{ ...wines[0], id: -1_700_000_000_000_002 }, { ...wines[1], id: 7 }, { ...wines[2], id: 3 }] },
+      { mealId: null, appellationId: null, color: null, readyNow: false },
+      { sortBy: 'created_at', sortDir },
+      year,
+    ).map((r) => r.id)
+
+  it('orders by creation, offline-created wines being the newest', () => {
+    expect(sortedIds('asc')).toEqual([3, 7, -1_700_000_000_000_002])
+    expect(sortedIds('desc')).toEqual([-1_700_000_000_000_002, 7, 3])
+  })
+})
