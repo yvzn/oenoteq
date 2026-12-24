@@ -8,6 +8,7 @@ import { FIRST_PULL_KEY, db } from '../db/localDb'
 import { scrollBehavior, setListRendered } from '../router/listScroll'
 import { defaultConsent, itOfflineOnly, itOnlineOnly } from '../test/consent'
 import { setTestLocale } from '../test/i18n'
+import { settle } from '../test/settle'
 import CellarListView from './CellarListView.vue'
 
 vi.mock('../api/client', async () => {
@@ -103,7 +104,7 @@ async function mountAt(initialPath: string, { flush = true }: { flush?: boolean 
   await router.isReady()
 
   const wrapper = mount(CellarListView, { global: { plugins: [router] } })
-  if (flush) await flushPromises()
+  if (flush) await settle()
   else await wrapper.vm.$nextTick()
   return { wrapper, router }
 }
@@ -182,7 +183,7 @@ describe('CellarListView', () => {
 
     await mockApi()
     await wrapper.get('[data-testid="cellar-retry"]').trigger('click')
-    await flushPromises()
+    await settle()
 
     expect(wrapper.find('[role="alert"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="wine-list"]').exists()).toBe(true)
@@ -220,9 +221,9 @@ describe('CellarListView', () => {
     const { wrapper, router } = await mountAt('/')
 
     await wrapper.find('[data-testid="color-filter"]').setValue('rouge')
-    await flushPromises()
+    await settle()
     await wrapper.find('[data-testid="ready-now-filter"]').setValue(true)
-    await flushPromises()
+    await settle()
 
     expect(router.currentRoute.value.query).toEqual({ color: 'rouge', ready_now: 'true' })
     expectSearchRequest('/search?color=rouge&ready_now=true')
@@ -234,10 +235,10 @@ describe('CellarListView', () => {
     const { wrapper, router } = await mountAt('/')
 
     await wrapper.find('[data-testid="color-filter"]').setValue('rouge')
-    await flushPromises()
+    await settle()
 
     await router.back()
-    await flushPromises()
+    await settle()
 
     expect(router.currentRoute.value.query).toEqual({})
     expectSearchRequest('/search')
@@ -275,7 +276,7 @@ describe('CellarListView', () => {
     const { wrapper, router } = await mountAt('/')
 
     await wrapper.get('[data-testid="sort-header-producer"]').trigger('click')
-    await flushPromises()
+    await settle()
     // Sorting restarts the load, which hides the header until the local read settles.
     await vi.waitFor(() => expect(wrapper.find('[data-testid="sort-header-producer"]').exists()).toBe(true))
 
@@ -290,7 +291,7 @@ describe('CellarListView', () => {
     const { wrapper, router } = await mountAt('/?sort_by=producer')
 
     await wrapper.get('[data-testid="sort-header-producer"]').trigger('click')
-    await flushPromises()
+    await settle()
     // Sorting restarts the load, which hides the header until the local read settles.
     await vi.waitFor(() => expect(wrapper.find('[data-testid="sort-header-producer"]').exists()).toBe(true))
 
@@ -306,7 +307,7 @@ describe('CellarListView', () => {
     await wrapper.get('[data-testid="sort-toggle-button"]').trigger('click')
     await wrapper.get('[data-testid="sort-axis-status"]').setValue(true)
     await wrapper.get('[data-testid="sort-direction-asc"]').trigger('click')
-    await flushPromises()
+    await settle()
 
     expect(router.currentRoute.value.query).toEqual({ sort_by: 'status' })
     expectSearchRequest('/search?sort_by=status')
@@ -372,13 +373,13 @@ describe('CellarListView pagination', () => {
     vi.mocked(apiClient.get).mockClear()
 
     await wrapper.get('[data-testid="pagination-next"]').trigger('click')
-    await flushPromises()
+    await settle()
     expect(router.currentRoute.value.query).toEqual({ page: '2' })
     expect(wrapper.get('[data-testid="pagination-status"]').text()).toBe('Page 2 of 3')
     expect(apiClient.get).not.toHaveBeenCalled()
 
     await wrapper.get('[data-testid="pagination-previous"]').trigger('click')
-    await flushPromises()
+    await settle()
     expect(router.currentRoute.value.query).toEqual({})
   })
 
@@ -387,7 +388,7 @@ describe('CellarListView pagination', () => {
 
     const { wrapper, router } = await mountAt('/?color=rouge&sort_by=producer')
     await wrapper.get('[data-testid="pagination-next"]').trigger('click')
-    await flushPromises()
+    await settle()
 
     expect(router.currentRoute.value.query).toEqual({ color: 'rouge', sort_by: 'producer', page: '2' })
   })
@@ -397,9 +398,9 @@ describe('CellarListView pagination', () => {
 
     const { wrapper, router } = await mountAt('/?page=2')
     await router.push('/wines/11')
-    await flushPromises()
+    await settle()
     await router.back()
-    await flushPromises()
+    await settle()
 
     expect(router.currentRoute.value.query).toEqual({ page: '2' })
     expect(wrapper.get('[data-testid="pagination-status"]').text()).toBe('Page 2 of 3')
@@ -410,7 +411,7 @@ describe('CellarListView pagination', () => {
 
     const { wrapper, router } = await mountAt('/?page=2')
     await wrapper.find('[data-testid="color-filter"]').setValue('rouge')
-    await flushPromises()
+    await settle()
 
     expect(router.currentRoute.value.query).toEqual({ color: 'rouge' })
   })
@@ -420,7 +421,7 @@ describe('CellarListView pagination', () => {
 
     const { wrapper, router } = await mountAt('/?page=2')
     await wrapper.get('[data-testid="sort-header-producer"]').trigger('click')
-    await flushPromises()
+    await settle()
 
     expect(router.currentRoute.value.query).toEqual({ sort_by: 'producer' })
   })
@@ -484,7 +485,7 @@ describe('CellarListView pagination', () => {
     // Gone again: a later restore waits for the next list instead of scrolling an empty page.
     const pending = Promise.race([
       Promise.resolve(scrollBehavior(route('cellar'), route('wine-detail'), { left: 0, top: 300 })).then(() => 'restored'),
-      flushPromises().then(() => 'waiting'),
+      settle().then(() => 'waiting'),
     ])
     expect(await pending).toBe('waiting')
     setListRendered(true)
@@ -541,12 +542,3 @@ describe('CellarListView pagination', () => {
     expect(text).toContain('Domaine X')
   })
 })
-
-// The local-store read/write path chains several Dexie/IndexedDB
-// operations (each a macrotask under fake-indexeddb), so a couple of
-// ticks isn't always enough to observe it settle.
-async function flushPromises() {
-  for (let i = 0; i < 100; i++) {
-    await new Promise((resolve) => setImmediate(resolve))
-  }
-}

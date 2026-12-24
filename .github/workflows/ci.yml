@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: webapp/web/package-lock.json
+
+      - name: Build and test frontend
+        working-directory: webapp/web
+        run: |
+          npm ci
+          npm run build
+          npm run test:all
+
+  # Runs against the committed placeholder in internal/static/dist, which the
+  # static handler tests expect, so the frontend build is not embedded here.
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: webapp/go.mod
+          cache-dependency-path: webapp/go.sum
+
+      - name: Test server
+        working-directory: webapp
+        run: go test ./...

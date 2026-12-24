@@ -11,6 +11,7 @@ import { refreshState } from '../sync/refreshState'
 import { pullWines } from '../sync/wineSync'
 import { itOfflineOnly, itOnlineOnly } from '../test/consent'
 import { installFakeServer, type FakeServer } from '../test/fakeServer'
+import { settle } from '../test/settle'
 import CellarListView from './CellarListView.vue'
 
 // Offline Mode: the cellar list is the local copy, whatever the network does (ADR 0009).
@@ -89,10 +90,6 @@ async function mountList(path = '/'): Promise<Wrapper> {
 const hrefs = (w: Wrapper) => w.findAll('[data-testid="wine-link"]').map((l) => l.attributes('href'))
 const listText = (w: Wrapper) => w.get('[data-testid="wine-list"]').text()
 
-// Each Dexie/IndexedDB step is a macrotask under fake-indexeddb.
-async function settle() {
-  for (let i = 0; i < 100; i++) await new Promise((resolve) => setImmediate(resolve))
-}
 
 const input = (over: Partial<WineInput> = {}): WineInput => ({
   millesime: 2018,
@@ -216,7 +213,8 @@ describe('CellarListView in Offline Mode', () => {
     await pullWines()
     await settle()
 
-    expect(listText(wrapper)).toContain('Ready')
+    // The list follows the store asynchronously: wait for it instead of a fixed number of ticks.
+    await vi.waitFor(() => expect(listText(wrapper)).toContain('Ready'), { timeout: 5000 })
   })
 
   itOfflineOnly('filters by meal for an appellation and color never opened on this device', async () => {

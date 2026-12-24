@@ -12,6 +12,7 @@ import { setTestLocale } from '../test/i18n'
 import { resetSuccessMessageAfterEach, withAutoClear } from '../test/successMessageRouter'
 import WineDetailView from './WineDetailView.vue'
 import { itOfflineOnly } from '../test/consent'
+import { settle } from '../test/settle'
 
 vi.mock('../api/client', async () => {
   const actual = await vi.importActual<typeof import('../api/client')>('../api/client')
@@ -88,7 +89,7 @@ async function mountAt(initialPath: string, { flush = true }: { flush?: boolean 
   await router.isReady()
 
   const wrapper = mount(WineDetailView, { global: { plugins: [router] } })
-  if (flush) await flushPromises()
+  if (flush) await settle()
   else await wrapper.vm.$nextTick()
   return { wrapper, router }
 }
@@ -273,7 +274,7 @@ describe('WineDetailView', () => {
 
     mockApi()
     await wrapper.get('[data-testid="wine-detail-retry"]').trigger('click')
-    await flushPromises()
+    await settle()
 
     expect(wrapper.find('[role="alert"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="wine-detail"]').exists()).toBe(true)
@@ -287,7 +288,7 @@ describe('WineDetailView', () => {
 
     fillConsumptionForm(wrapper, { date: '2026-03-01', rating: '5', notes: 'Superb' })
     await wrapper.get('[data-testid="consumption-form"]').trigger('submit.prevent')
-    await flushPromises()
+    await settle()
 
     const detail = wrapper.get('[data-testid="wine-detail"]')
     expect(detail.text()).toContain('×2')
@@ -306,7 +307,7 @@ describe('WineDetailView', () => {
 
     fillConsumptionForm(wrapper, { date: '2026-03-01', rating: '5', notes: 'Superb' })
     await wrapper.get('[data-testid="consumption-form"]').trigger('submit.prevent')
-    await flushPromises()
+    await settle()
 
     expect(apiClient.post).toHaveBeenCalledWith('/wines/1/consumptions', {
       date: '2026-03-01',
@@ -331,11 +332,11 @@ describe('WineDetailView', () => {
 
     fillConsumptionForm(wrapper, { date: '2026-03-01' })
     await wrapper.get('[data-testid="consumption-form"]').trigger('submit.prevent')
-    await flushPromises()
+    await settle()
     expect(useHighlight().isHighlighted('quantity')).toBe(true)
 
     await router.push('/wines/2')
-    await flushPromises()
+    await settle()
 
     expect(useHighlight().isHighlighted('quantity')).toBe(false)
     expect(useHighlight().announcement.value).toBeNull()
@@ -384,7 +385,7 @@ describe('WineDetailView', () => {
     await form.get('[data-testid="consumption-edit-rating-input"]').setValue('5')
     await form.get('[data-testid="consumption-edit-notes-input"]').setValue('Even better than remembered')
     await form.trigger('submit.prevent')
-    await flushPromises()
+    await settle()
 
     expect(apiClient.put).toHaveBeenCalledWith('/consumptions/1', {
       date: '2026-01-05',
@@ -427,7 +428,7 @@ describe('WineDetailView', () => {
     expect(wrapper.text()).toContain('Delete consumption from 1 February 2026?')
 
     await wrapper.get('[data-testid="confirm-dialog-cancel"]').trigger('click')
-    await flushPromises()
+    await settle()
 
     expect(dialog.open).toBe(false)
     expect(apiClient.delete).not.toHaveBeenCalled()
@@ -457,7 +458,7 @@ describe('WineDetailView', () => {
     const entries = wrapper.findAll('[data-testid="consumption-entry"]')
     await entries[1]!.get('[data-testid="consumption-delete-button"]').trigger('click')
     await wrapper.get('[data-testid="confirm-dialog-confirm"]').trigger('click')
-    await flushPromises()
+    await settle()
 
     expect(apiClient.delete).toHaveBeenCalledWith('/consumptions/2', undefined)
     expect(wrapper.findAll('[data-testid="consumption-entry"]')).toHaveLength(1)
@@ -476,14 +477,14 @@ describe('WineDetailView', () => {
 
     fillConsumptionForm(wrapper, { date: '2026-03-01', rating: '5', notes: 'Superb' })
     await wrapper.get('[data-testid="consumption-form"]').trigger('submit.prevent')
-    await flushPromises()
+    await settle()
     expect(wrapper.findAll('[data-testid="consumption-entry"]')).toHaveLength(3)
     expect(wrapper.get('[data-testid="wine-detail"]').text()).toContain('×2')
 
     const entries = wrapper.findAll('[data-testid="consumption-entry"]')
     await entries[2]!.get('[data-testid="consumption-delete-button"]').trigger('click')
     await wrapper.get('[data-testid="confirm-dialog-confirm"]').trigger('click')
-    await flushPromises()
+    await settle()
 
     expect(apiClient.delete).not.toHaveBeenCalled()
     expect(wrapper.findAll('[data-testid="consumption-entry"]')).toHaveLength(2)
@@ -511,7 +512,7 @@ describe('WineDetailView', () => {
     await openQuantityDialog(wrapper)
     await wrapper.get('[data-testid="quantity-adjustment-delta-input"]').setValue('3')
     await wrapper.get('[data-testid="quantity-adjustment-form"]').trigger('submit.prevent')
-    await flushPromises()
+    await settle()
 
     expect(wrapper.get('[data-testid="wine-detail"]').text()).toContain('×6')
     expectHighlighted(wrapper, 'quantity-adjustment-trigger')
@@ -528,7 +529,7 @@ describe('WineDetailView', () => {
     await openQuantityDialog(wrapper)
     await wrapper.get('[data-testid="quantity-adjustment-delta-input"]').setValue('3')
     await wrapper.get('[data-testid="quantity-adjustment-form"]').trigger('submit.prevent')
-    await flushPromises()
+    await settle()
 
     expect(apiClient.post).toHaveBeenCalledWith('/wines/1/quantity-adjustments', {
       delta: 3,
@@ -603,7 +604,7 @@ describe('WineDetailView', () => {
     await openQuantityDialog(wrapper)
     await wrapper.get('[data-testid="quantity-adjustment-delta-input"]').setValue('-10')
     await wrapper.get('[data-testid="quantity-adjustment-form"]').trigger('submit.prevent')
-    await flushPromises()
+    await settle()
 
     expect(wrapper.get('[data-testid="wine-detail"]').text()).toContain('×3')
     expect(wrapper.text()).toMatch(/nothing left/i)
@@ -631,7 +632,7 @@ describe('WineDetailView', () => {
     await openQuantityDialog(wrapper)
     await wrapper.get('[data-testid="quantity-adjustment-delta-input"]').setValue('3')
     await wrapper.get('[data-testid="quantity-adjustment-form"]').trigger('submit.prevent')
-    await flushPromises()
+    await settle()
 
     expect(dialog.open).toBe(false)
   })
@@ -650,12 +651,3 @@ describe('WineDetailView', () => {
     expect(apiClient.post).not.toHaveBeenCalled()
   })
 })
-
-// The local-store read/write path (load()/pushChangesInBackground chaining
-// pushWines then pushConsumptions) adds several extra macrotasks under
-// fake-indexeddb versus a plain fetch mock.
-async function flushPromises() {
-  for (let i = 0; i < 16; i++) {
-    await new Promise((resolve) => setTimeout(resolve, 0))
-  }
-}
