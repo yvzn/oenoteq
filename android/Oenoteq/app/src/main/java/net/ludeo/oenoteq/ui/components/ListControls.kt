@@ -276,7 +276,7 @@ fun <T> SortSheet(
     }
 }
 
-/** Previous / "Page x of y" / Next, as the last row of a paged list. */
+/** "Page x of y" above Previous / Next, as the last item of a paged list. */
 @Composable
 fun Pagination(page: Page<*>, onGoToPage: (Int) -> Unit) {
     Column(
