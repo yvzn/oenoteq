@@ -276,29 +276,31 @@ fun <T> SortSheet(
     }
 }
 
-/** Previous / "Page x of y" / Next, as the last row of a paged list. */
+/** "Page x of y" above Previous / Next, as the last item of a paged list. */
 @Composable
 fun Pagination(page: Page<*>, onGoToPage: (Int) -> Unit) {
-    Row(
+    Column(
         Modifier.fillMaxWidth().padding(16.dp).testTag("pagination"),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        OutlinedButton(
-            onClick = { onGoToPage(page.page - 1) },
-            enabled = page.page > 1,
-            modifier = Modifier.testTag("pagination-previous"),
-        ) { Text(stringResource(R.string.pagination_previous)) }
         Text(
             stringResource(R.string.pagination_status, page.page, page.pageCount),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.testTag("pagination-status"),
         )
-        OutlinedButton(
-            onClick = { onGoToPage(page.page + 1) },
-            enabled = page.page < page.pageCount,
-            modifier = Modifier.testTag("pagination-next"),
-        ) { Text(stringResource(R.string.pagination_next)) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(
+                onClick = { onGoToPage(page.page - 1) },
+                enabled = page.page > 1,
+                modifier = Modifier.weight(1f).testTag("pagination-previous"),
+            ) { Text(stringResource(R.string.pagination_previous), maxLines = 1) }
+            OutlinedButton(
+                onClick = { onGoToPage(page.page + 1) },
+                enabled = page.page < page.pageCount,
+                modifier = Modifier.weight(1f).testTag("pagination-next"),
+            ) { Text(stringResource(R.string.pagination_next), maxLines = 1) }
+        }
     }
 }
 
