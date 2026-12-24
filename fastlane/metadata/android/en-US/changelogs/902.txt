@@ -1,0 +1,6 @@
+First release on F-Droid.
+
+- Track wines, drinking windows and quantities
+- Meal pairings and suggestions
+- Consumption history with ratings and notes
+- Export and import of the whole cellar
