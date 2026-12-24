@@ -1,0 +1,27 @@
+Categories:
+  - Inventory
+License: Apache-2.0
+SourceCode: https://github.com/yvzn/oenoteq
+IssueTracker: https://github.com/yvzn/oenoteq/issues
+Changelog: https://github.com/yvzn/oenoteq/releases
+
+AutoName: Oenoteq
+
+RepoType: git
+Repo: https://github.com/yvzn/oenoteq.git
+Binaries: https://github.com/yvzn/oenoteq/releases/download/v%v/oenoteq-v%v.apk
+
+Builds:
+  - versionName: 0.9.2
+    versionCode: 902
+    commit: 0000000000000000000000000000000000000000
+    subdir: android/Oenoteq/app
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: 3a890e56d81dfcd5b4471e7a58889bdbf17d6f48ff8e20c22a260aa9811c689d
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 0.9.2
+CurrentVersionCode: 902

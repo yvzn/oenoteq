@@ -1,0 +1,19 @@
+Oenoteq suit votre cave à vin : ce que vous possédez, quand le boire et avec quel plat.
+
+Votre cave reste sur votre téléphone. Pas de compte, pas de publicité, pas de pistage, et l'application ne demande pas l'accès à Internet.
+
+<b>Fonctionnalités</b>
+<ul>
+<li>Enregistrez chaque vin avec son producteur, son appellation, son millésime, sa couleur et son nombre de bouteilles</li>
+<li>Indiquez une fenêtre de garde et repérez d'un coup d'œil les vins trop jeunes, à boire ou passés</li>
+<li>Filtrez par plat, appellation, couleur ou vins à boire maintenant, et triez la liste à votre façon</li>
+<li>Associez des appellations à des plats pour obtenir des suggestions pour chaque bouteille</li>
+<li>Notez les bouteilles ouvertes, avec une date, une note et vos impressions de dégustation</li>
+<li>Parcourez l'historique de vos consommations</li>
+<li>Exportez toute votre cave dans un fichier, et réimportez-la</li>
+<li>Passez du français à l'anglais, en thème clair ou sombre</li>
+</ul>
+
+<b>Sauvegardes</b>
+
+Si la sauvegarde Android est activée, votre téléphone peut y inclure la cave. Pour une copie que vous maîtrisez, utilisez l'export de l'onglet Gérer : désinstaller l'application supprime la cave.

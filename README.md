@@ -54,3 +54,7 @@ Endpoints are documented as runnable requests in `webapp/api.http`.
 ## Production build
 
 In short: the frontend is built and embedded into the Go binary via `go:embed`, producing a single executable, published as a GitHub Release on tag push.
+
+## License
+
+[Apache License 2.0](LICENSE).

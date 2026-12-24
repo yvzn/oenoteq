@@ -1,0 +1,19 @@
+Oenoteq keeps track of your wine cellar: what you own, when to drink it, and what to eat with it.
+
+Your cellar stays on your phone. There is no account, no ads and no tracking, and the app does not ask for internet access.
+
+<b>Features</b>
+<ul>
+<li>Record each wine with its producer, appellation, vintage, color and number of bottles</li>
+<li>Set a drinking window and see at a glance which wines are too young, ready to drink or past their peak</li>
+<li>Filter by meal, appellation, color or readiness, and sort the list your way</li>
+<li>Pair appellations with meals to get suggestions for every bottle</li>
+<li>Log the bottles you open, with a date, a rating and tasting notes</li>
+<li>Look back through your consumption history</li>
+<li>Export your whole cellar to a file, and import it back</li>
+<li>Switch between English and French, in light or dark theme</li>
+</ul>
+
+<b>Backups</b>
+
+If Android's backup is turned on, your phone may include the cellar in it. For a copy you control, use the export in the Manage tab: uninstalling the app deletes the cellar.

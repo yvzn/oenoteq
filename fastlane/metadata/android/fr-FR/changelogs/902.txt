@@ -1,0 +1,6 @@
+Première version sur F-Droid.
+
+- Suivi des vins, des fenêtres de garde et des quantités
+- Accords mets-vin et suggestions
+- Historique des consommations avec notes et avis
+- Export et import de toute la cave
