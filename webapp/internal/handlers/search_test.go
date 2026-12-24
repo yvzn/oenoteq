@@ -396,6 +396,24 @@ func TestSearchSortByMillesimePutsNullsLastBothDirections(t *testing.T) {
 	}
 }
 
+func TestSearchSortByCreatedAt(t *testing.T) {
+	harness, _ := setupHandlerWithDB(t)
+	appellation := createTestAppellation(t, harness, "Chinon")
+
+	first := createWineWithMillesime(t, harness, appellation, 2018)
+	second := createWineWithMillesime(t, harness, appellation, 2015)
+
+	ascending := doSearch(t, harness, "?sort_by=created_at&sort_dir=asc")
+	if got, want := resultIDs(ascending), []int{first.ID, second.ID}; !slicesEqual(got, want) {
+		t.Errorf("Expected oldest first ascending, got %v want %v", got, want)
+	}
+
+	descending := doSearch(t, harness, "?sort_by=created_at&sort_dir=desc")
+	if got, want := resultIDs(descending), []int{second.ID, first.ID}; !slicesEqual(got, want) {
+		t.Errorf("Expected newest first descending, got %v want %v", got, want)
+	}
+}
+
 func TestSearchSortByStatusFollowsGlossaryOrder(t *testing.T) {
 	harness, _ := setupHandlerWithDB(t)
 	year := time.Now().Year()

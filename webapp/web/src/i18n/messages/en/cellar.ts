@@ -28,6 +28,7 @@ export default {
       ascending: '↑ Ascending',
       descending: '↓ Descending',
       status: 'Status',
+      createdAt: 'Date added',
     },
     firstVisit: {
       message: 'Your cellar needs one connected visit before it can be shown offline. Connect once to download it.',

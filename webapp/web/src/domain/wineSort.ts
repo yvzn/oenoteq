@@ -1,4 +1,4 @@
-export type SortBy = 'producer' | 'appellation' | 'millesime' | 'status'
+export type SortBy = 'producer' | 'appellation' | 'millesime' | 'status' | 'created_at'
 export type SortDir = 'asc' | 'desc'
 
 export interface WineSort {
@@ -8,7 +8,7 @@ export interface WineSort {
 
 export const defaultWineSort: WineSort = { sortBy: 'appellation', sortDir: 'asc' }
 
-const sortByValues: SortBy[] = ['producer', 'appellation', 'millesime', 'status']
+const sortByValues: SortBy[] = ['producer', 'appellation', 'millesime', 'status', 'created_at']
 const sortDirValues: SortDir[] = ['asc', 'desc']
 
 export function sortToQueryParams(sort: WineSort): Record<string, string> {
@@ -37,6 +37,7 @@ export const sortAxes: { sortBy: SortBy }[] = [
   { sortBy: 'appellation' },
   { sortBy: 'millesime' },
   { sortBy: 'status' },
+  { sortBy: 'created_at' },
 ]
 
 function parseSortBy(value: unknown): SortBy {

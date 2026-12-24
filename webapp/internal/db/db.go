@@ -533,7 +533,7 @@ var (
 
 var validColors = map[string]bool{"rouge": true, "blanc": true, "rose": true}
 
-var validSortBy = map[string]bool{"producer": true, "appellation": true, "millesime": true, "status": true}
+var validSortBy = map[string]bool{"producer": true, "appellation": true, "millesime": true, "status": true, "created_at": true}
 
 var validConsumptionHistorySortBy = map[string]bool{"producer": true, "appellation": true, "millesime": true, "date": true}
 
@@ -1195,6 +1195,8 @@ func sortWinesSQL(sortBy, sortDir string) string {
 		return "(wine.millesime IS NULL) ASC, wine.millesime " + sortDir + ", producer.name ASC, wine.id ASC"
 	case "status":
 		return "wine.id ASC"
+	case "created_at":
+		return "wine.created_at " + sortDir + ", wine.id " + sortDir
 	default: // "producer"
 		return "producer.name " + sortDir + ", wine.id ASC"
 	}

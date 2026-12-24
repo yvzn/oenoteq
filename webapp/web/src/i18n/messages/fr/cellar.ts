@@ -28,6 +28,7 @@ export default {
       ascending: '↑ Croissant',
       descending: '↓ Décroissant',
       status: 'Statut',
+      createdAt: "Date d'ajout",
     },
     firstVisit: {
       message: "Votre cave a besoin d'une première visite connectée avant de pouvoir s'afficher hors ligne. Connectez-vous une fois pour la télécharger.",

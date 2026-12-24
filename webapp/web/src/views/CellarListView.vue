@@ -84,7 +84,9 @@ function appellationName(appellationId: number): string {
 
 // Sort axes that are wine vocabulary share the vocabulary labels; Status is the list's own column.
 function axisLabel(sortBy: SortBy): string {
-  return sortBy === 'status' ? t('cellar.sort.status') : t(`vocabulary.${sortBy}`)
+  if (sortBy === 'status') return t('cellar.sort.status')
+  if (sortBy === 'created_at') return t('cellar.sort.createdAt')
+  return t(`vocabulary.${sortBy}`)
 }
 
 function updateFilters(next: SearchFilters) {

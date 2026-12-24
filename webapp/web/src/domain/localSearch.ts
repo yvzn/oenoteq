@@ -39,6 +39,9 @@ function comparator(sort: WineSort): (a: Row, b: Row) => number {
       return (a, b) => compareText(a.appellationName, b.appellationName) * sign || byProducerThenId(a, b)
     case 'millesime':
       return (a, b) => compareNullsLast(a.wine.millesime, b.wine.millesime, sign) || byProducerThenId(a, b)
+    case 'created_at':
+      // Offline-created wines have negative, time-based ids: newer than any server id.
+      return (a, b) => (Math.abs(a.wine.id) - Math.abs(b.wine.id)) * sign
     case 'status':
       return (a, b) =>
         (statusRank[a.wine.garde_status] - statusRank[b.wine.garde_status]) * sign ||
