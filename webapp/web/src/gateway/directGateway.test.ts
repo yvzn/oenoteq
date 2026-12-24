@@ -100,7 +100,7 @@ describe('direct adapter search', () => {
 
   it('passes every filter and the sort through to the search', async () => {
     await directGateway.search(
-      { mealId: 7, appellationId: 3, color: 'blanc', readyNow: true },
+      { mealId: 7, appellationId: 3, color: 'blanc', readyNow: true, includeEmpty: true },
       { sortBy: 'producer', sortDir: 'desc' },
     )
 
@@ -110,6 +110,7 @@ describe('direct adapter search', () => {
       appellation_id: '3',
       color: 'blanc',
       ready_now: 'true',
+      include_empty: 'true',
       sort_by: 'producer',
       sort_dir: 'desc',
     })

@@ -58,7 +58,7 @@ describe('searchLocalWines results', () => {
   it('carries the Garde Status computed at read time and joined producer name', () => {
     const results = searchLocalWines(
       { ...data, producers: [{ id: 1, name: 'Renamed' }, ...producers.slice(1)] },
-      { mealId: null, appellationId: 1, color: null, readyNow: false },
+      { mealId: null, appellationId: 1, color: null, readyNow: false, includeEmpty: false },
       { sortBy: 'producer', sortDir: 'asc' },
       year,
     )
@@ -73,7 +73,7 @@ describe('searchLocalWines sorted by created_at', () => {
   const sortedIds = (sortDir: SortDir) =>
     searchLocalWines(
       { ...data, wines: [{ ...wines[0], id: -1_700_000_000_000_002 }, { ...wines[1], id: 7 }, { ...wines[2], id: 3 }] },
-      { mealId: null, appellationId: null, color: null, readyNow: false },
+      { mealId: null, appellationId: null, color: null, readyNow: false, includeEmpty: false },
       { sortBy: 'created_at', sortDir },
       year,
     ).map((r) => r.id)
