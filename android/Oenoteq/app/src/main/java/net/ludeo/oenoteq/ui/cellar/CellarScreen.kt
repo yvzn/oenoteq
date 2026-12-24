@@ -78,7 +78,7 @@ fun CellarScreen(
         else stringResource(R.string.nav_cellar),
         actions = { LanguageToggle() },
         floatingActionButton = {
-            if (hasList || state.filters.activeCount > 0) {
+            if (!state.loading && (state.hasWines || state.filters.activeCount > 0)) {
                 ExtendedFloatingActionButton(
                     onClick = onAddWine,
                     // Bordeaux like the app's other main actions; pink marks what is selected.
@@ -94,7 +94,8 @@ fun CellarScreen(
         when {
             state.loading -> Loading(modifier)
             state.importState == ImportState.Running -> ImportRunning(modifier)
-            state.page.total == 0 && state.filters.activeCount == 0 -> EmptyCellar(
+            // With every Wine at zero the filter bar stays: "include empty" is how to list them.
+            !state.hasWines && state.filters.activeCount == 0 -> EmptyCellar(
                 onAddWine = onAddWine,
                 onImport = if (state.databaseIsEmpty) ({ pickSnapshot.launch(arrayOf("*/*")) }) else null,
                 modifier = modifier,
@@ -109,7 +110,10 @@ fun CellarScreen(
                     onClear = { fromTop(viewModel::clearFilters) },
                 )
                 if (state.page.total == 0) {
-                    StatusMessage(stringResource(R.string.cellar_no_match), Modifier.testTag("cellar-no-match"))
+                    StatusMessage(
+                        stringResource(if (state.filters.activeCount == 0) R.string.cellar_none_in_stock else R.string.cellar_no_match),
+                        Modifier.testTag("cellar-no-match"),
+                    )
                 } else {
                     WineList(
                         page = state.page,

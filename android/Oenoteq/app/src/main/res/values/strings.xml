@@ -88,6 +88,7 @@
     <string name="cellar_add">Add wine</string>
     <string name="cellar_empty_add_hint">Add your first wine to start your cellar.</string>
     <string name="cellar_no_match">No wines match these filters.</string>
+    <string name="cellar_none_in_stock">No bottles left in your cellar.</string>
     <string name="filters_title">Filters</string>
     <string name="filters_title_count">Filters (%d)</string>
     <string name="filters_any_meal">Any meal</string>
