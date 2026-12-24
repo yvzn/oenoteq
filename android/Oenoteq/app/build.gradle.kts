@@ -16,9 +16,11 @@ android {
         applicationId = "net.ludeo.oenoteq"
         minSdk = 24
         targetSdk = 37
-        // The release workflow passes these from the git tag (-PappVersionCode, -PappVersionName).
-        versionCode = providers.gradleProperty("appVersionCode").map(String::toInt).getOrElse(1)
-        versionName = providers.gradleProperty("appVersionName").getOrElse("1.0")
+        // Plain literals: F-Droid reads them with a regex, without running Gradle. Bump both
+        // before tagging vMAJOR.MINOR.PATCH (code = MAJOR*10000 + MINOR*100 + PATCH);
+        // the release workflow refuses a tag that doesn't match.
+        versionCode = 902
+        versionName = "0.9.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -48,6 +50,11 @@ android {
                 enable = false
             }
         }
+    }
+    dependenciesInfo {
+        // The dependency list AGP embeds is encrypted for Google Play; F-Droid refuses it.
+        includeInApk = false
+        includeInBundle = false
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

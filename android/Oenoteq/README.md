@@ -33,7 +33,12 @@ From `android/Oenoteq/`:
 
 ## Release APK (CI)
 
-Pushing a `v*` tag makes the Release workflow's `android` job build a signed, minified APK and attach it to the GitHub Release as `oenoteq-<tag>.apk` (sideload it: allow "install unknown apps"). `versionName` is the tag, `versionCode` is `MAJOR*10000 + MINOR*100 + PATCH`, so tags must be `vMAJOR.MINOR.PATCH`.
+Pushing a `v*` tag makes the Release workflow's `android` job build a signed, minified APK and attach it to the GitHub Release as `oenoteq-<tag>.apk` (sideload it: allow "install unknown apps"). Tags must be `vMAJOR.MINOR.PATCH`.
+
+Before tagging, in one commit:
+
+1. Set `versionName` (the tag without `v`) and `versionCode` (`MAJOR*10000 + MINOR*100 + PATCH`) in `app/build.gradle.kts`. They are literals because F-Droid reads them from the tagged source without running Gradle. The workflow fails if they don't match the tag.
+2. Add the release notes as `changelogs/<versionCode>.txt` (500 characters at most) under `fastlane/metadata/android/en-US/` and `fr-FR/`, at the repository root.
 
 Signing comes from repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Create the keystore once and **keep it**: a different key later cannot update an installed app.
 

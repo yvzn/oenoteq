@@ -81,22 +81,22 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
-      - name: Derive version from tag
+      - name: Check app version against tag
         run: |
-          # vMAJOR.MINOR.PATCH[-suffix] -> versionName MAJOR.MINOR.PATCH, versionCode MAJOR*10000+MINOR*100+PATCH
+          # vMAJOR.MINOR.PATCH[-suffix] -> versionName is the tag without "v", versionCode MAJOR*10000+MINOR*100+PATCH.
+          # Both are literals in build.gradle.kts because F-Droid reads them there, at the tagged commit.
           VERSION="${GITHUB_REF_NAME#v}"
           CORE="${VERSION%%[-+]*}"
           IFS=. read -r MAJOR MINOR PATCH <<< "$CORE"
-          case "$MAJOR$MINOR$PATCH" in ''|*[!0-9]*) echo "::error::Tag $GITHUB_REF_NAME is not vMAJOR.MINOR.PATCH"; exit 1;; esac
-          echo "APP_VERSION_NAME=$VERSION" >> "$GITHUB_ENV"
-          echo "APP_VERSION_CODE=$((MAJOR * 10000 + MINOR * 100 + PATCH))" >> "$GITHUB_ENV"
+          [[ "$CORE" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Tag $GITHUB_REF_NAME is not vMAJOR.MINOR.PATCH"; exit 1; }
+          CODE=$((10#$MAJOR * 10000 + 10#$MINOR * 100 + 10#$PATCH))
+          GRADLE=android/Oenoteq/app/build.gradle.kts
+          grep -qE "^ *versionCode = $CODE\s*$" "$GRADLE" || { echo "::error::$GRADLE must have versionCode = $CODE for $GITHUB_REF_NAME"; exit 1; }
+          grep -qF "versionName = \"$VERSION\"" "$GRADLE" || { echo "::error::$GRADLE must have versionName = \"$VERSION\" for $GITHUB_REF_NAME"; exit 1; }
 
       - name: Build signed release APK
         working-directory: android/Oenoteq
-        run: >
-          ./gradlew assembleRelease
-          -PappVersionName="$APP_VERSION_NAME"
-          -PappVersionCode="$APP_VERSION_CODE"
+        run: ./gradlew assembleRelease
 
       - name: Verify APK signature
         run: |
