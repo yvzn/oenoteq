@@ -39,7 +39,7 @@ data class WineListItem(
 
 /**
  * The server's search (`SearchWines`) over the local data, ported from
- * `web/src/domain/localSearch.ts`: only wines in stock, filters ANDed, Garde
+ * `web/src/domain/localSearch.ts`: only wines in stock (unless `includeEmpty`), filters ANDed, Garde
  * Status computed for [currentYear]. Proven against the same
  * `testdata/search-fixtures.json` as the Go and TypeScript versions.
  */
@@ -49,7 +49,7 @@ fun searchCellar(data: CellarSearchData, filters: SearchFilters, sort: WineSort,
     val pairings = data.pairings.toSet()
 
     return data.wines.asSequence()
-        .filter { it.quantity > 0 }
+        .filter { it.quantity > 0 || filters.includeEmpty }
         .filter { filters.appellationId == null || it.appellationId == filters.appellationId }
         .filter { filters.color == null || it.color == filters.color }
         .filter { filters.mealId == null || MealPairing(it.appellationId, it.color, filters.mealId) in pairings }

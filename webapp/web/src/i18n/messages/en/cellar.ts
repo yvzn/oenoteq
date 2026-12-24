@@ -20,6 +20,7 @@ export default {
       color: 'Color',
       anyColor: 'Any color',
       readyNow: 'Ready now',
+      includeEmpty: 'Include wines without quantity',
       clear: 'Clear filters',
     },
     sort: {

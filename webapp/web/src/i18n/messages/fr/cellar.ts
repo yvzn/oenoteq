@@ -20,6 +20,7 @@ export default {
       color: 'Couleur',
       anyColor: 'Toutes les couleurs',
       readyNow: 'À boire maintenant',
+      includeEmpty: 'Inclure les vins sans quantité',
       clear: 'Effacer les filtres',
     },
     sort: {

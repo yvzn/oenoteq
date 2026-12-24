@@ -45,6 +45,8 @@ data class CellarUiState(
     val loading: Boolean = true,
     /** Nothing recorded at all: the only state the one-time import accepts. */
     val databaseIsEmpty: Boolean = false,
+    /** At least one Wine is recorded, whatever its quantity. */
+    val hasWines: Boolean = false,
     val filters: SearchFilters = SearchFilters(),
     val sort: WineSort = WineSort(),
     val page: Page<WineListItem> = paginate(emptyList(), 1),
@@ -77,6 +79,7 @@ class CellarViewModel(
         searchData = data
         CellarUiState(
             loading = false,
+            hasWines = data.wines.isNotEmpty(),
             filters = f,
             sort = s,
             page = paginate(searchCellar(data, f, s, currentYear()), p),

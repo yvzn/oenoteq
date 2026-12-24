@@ -41,6 +41,7 @@ describe('searchLocalWines against the shared search fixtures', () => {
         appellationId: ('appellation_id' in c ? c.appellation_id : null) as number | null,
         color: ('color' in c ? c.color : null) as Color | null,
         readyNow: 'ready_now' in c,
+        includeEmpty: 'include_empty' in c,
       },
       {
         sortBy: ('sort_by' in c ? c.sort_by : 'appellation') as SortBy,

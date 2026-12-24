@@ -6,6 +6,7 @@ import AppButton from '../components/AppButton.vue'
 import ColorSwatch from '../components/ColorSwatch.vue'
 import FilterBar from '../components/FilterBar.vue'
 import GardeStatusBadge from '../components/GardeStatusBadge.vue'
+import IncludeEmptyFilter from '../components/IncludeEmptyFilter.vue'
 import PageHeader from '../components/PageHeader.vue'
 import ReadyNowFilter from '../components/ReadyNowFilter.vue'
 import StatusLine from '../components/StatusLine.vue'
@@ -161,6 +162,12 @@ onMounted(loadFilterOptions)
           :testid-suffix="testidSuffix"
           :inline="inline"
           @update:model-value="(readyNow) => update({ readyNow })"
+        />
+        <IncludeEmptyFilter
+          :model-value="edited.includeEmpty"
+          :testid-suffix="testidSuffix"
+          :inline="inline"
+          @update:model-value="(includeEmpty) => update({ includeEmpty })"
         />
       </template>
     </FilterBar>

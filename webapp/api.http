@@ -263,6 +263,9 @@ GET {{baseUrl}}/search?meal_id=1
 ### Search: ready_now alone (everything currently in its garde window; unassessed wines never qualify)
 GET {{baseUrl}}/search?ready_now=true
 
+### Search: include_empty also lists wines whose quantity is 0 (off by default)
+GET {{baseUrl}}/search?include_empty=true
+
 ### Search: no filters (everything in stock, flagged with garde_status)
 GET {{baseUrl}}/search
 

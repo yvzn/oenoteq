@@ -117,7 +117,7 @@ class DrinkingFlowsTest {
     }
 
     private fun openTheWine() {
-        await(hasTestTag("wine-item").or(hasTestTag("cellar-empty")))
+        await(hasTestTag("wine-item").or(hasTestTag("cellar-no-match")))
         if (compose.onAllNodesWithTag("wine-item").fetchSemanticsNodes().isNotEmpty()) {
             compose.onNodeWithTag("wine-item").performClick()
         } else {

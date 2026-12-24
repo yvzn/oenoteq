@@ -69,8 +69,8 @@ class HistoryViewModel(
     fun count(draft: SearchFilters): Int = data?.let { (all, p) -> consumptionHistory(all, p, draft, HistorySort()).size } ?: 0
 
     fun updateFilters(next: SearchFilters) {
-        // "Ready now" is the cellar list's own filter.
-        savedState[FILTERS] = next.copy(readyNow = false)
+        // "Ready now" and "include empty" are the cellar list's own filters.
+        savedState[FILTERS] = next.copy(readyNow = false, includeEmpty = false)
         savedState[PAGE] = 1
     }
 

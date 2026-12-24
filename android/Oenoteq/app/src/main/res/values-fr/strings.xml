@@ -93,12 +93,14 @@
     <string name="cellar_add">Ajouter un vin</string>
     <string name="cellar_empty_add_hint">Ajoutez votre premier vin pour commencer votre cave.</string>
     <string name="cellar_no_match">Aucun vin ne correspond à ces filtres.</string>
+    <string name="cellar_none_in_stock">Il ne reste aucune bouteille dans votre cave.</string>
     <string name="filters_title">Filtres</string>
     <string name="filters_title_count">Filtres (%d)</string>
     <string name="filters_any_meal">Tous les plats</string>
     <string name="filters_any_appellation">Toutes les appellations</string>
     <string name="filters_any_color">Toutes les couleurs</string>
     <string name="filters_ready_now">À boire maintenant</string>
+    <string name="filters_include_empty">Inclure les vins sans quantité</string>
     <string name="filters_clear">Effacer les filtres</string>
     <string name="filters_show_none">Aucun résultat</string>
     <plurals name="filters_show_wines">

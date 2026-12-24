@@ -23,6 +23,7 @@ export interface ExtraFiltersScope<F extends CommonFilters> {
 
 export interface SearchFilters extends CommonFilters {
   readyNow: boolean
+  includeEmpty: boolean
 }
 
 export const emptySearchFilters: SearchFilters = {
@@ -30,6 +31,7 @@ export const emptySearchFilters: SearchFilters = {
   appellationId: null,
   color: null,
   readyNow: false,
+  includeEmpty: false,
 }
 
 export function commonFiltersToQueryParams(filters: CommonFilters): Record<string, string> {
@@ -51,6 +53,7 @@ export function queryParamsToCommonFilters(query: Record<string, unknown>): Comm
 export function filtersToQueryParams(filters: SearchFilters): Record<string, string> {
   const params = commonFiltersToQueryParams(filters)
   if (filters.readyNow) params.ready_now = 'true'
+  if (filters.includeEmpty) params.include_empty = 'true'
   return params
 }
 
@@ -58,6 +61,7 @@ export function queryParamsToFilters(query: Record<string, unknown>): SearchFilt
   return {
     ...queryParamsToCommonFilters(query),
     readyNow: query.ready_now === 'true',
+    includeEmpty: query.include_empty === 'true',
   }
 }
 

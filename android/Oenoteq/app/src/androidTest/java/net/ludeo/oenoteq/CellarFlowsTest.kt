@@ -4,6 +4,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
@@ -12,6 +13,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
@@ -20,6 +22,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.runBlocking
+import net.ludeo.oenoteq.domain.ConsumptionInput
 import net.ludeo.oenoteq.domain.Referential
 import net.ludeo.oenoteq.domain.WineColor
 import net.ludeo.oenoteq.domain.WineInput
@@ -181,6 +184,29 @@ class CellarFlowsTest {
         compose.onNodeWithTag("clear-filters").assertDoesNotExist()
         compose.onNodeWithTag("screen-title")
             .assertTextEquals(compose.activity.resources.getQuantityString(R.plurals.cellar_count, 2, 2))
+    }
+
+    @Test
+    fun aCellarDrunkDryStillOffersToIncludeWinesWithoutQuantity() {
+        seedWines(1)
+        runBlocking {
+            val wineId = container.database.wineDao().all().single().id
+            container.consumptions.create(wineId, ConsumptionInput("2026-03-15", null, null))
+        }
+        await(hasTestTag("cellar-no-match"))
+        compose.onNodeWithText(compose.activity.getString(R.string.cellar_none_in_stock)).assertIsDisplayed()
+        compose.onNodeWithTag("add-wine").assertIsDisplayed()
+
+        compose.onNodeWithTag("open-filters").performClick()
+        compose.onNodeWithTag("filter-include-empty").performScrollTo().assertIsNotSelected().performClick()
+        compose.onNodeWithTag("filters-apply").performScrollTo()
+            .assertTextEquals(compose.activity.resources.getQuantityString(R.plurals.filters_show_wines, 1, 1))
+            .performClick()
+        await(hasTestTag("wine-item"))
+        await(hasText("×0", substring = true))
+
+        compose.onNodeWithTag("clear-filters").performClick()
+        await(hasTestTag("cellar-no-match"))
     }
 
     /** Wines "Producer 01"… sharing one Appellation, alternating red and white, all ready to drink. */
