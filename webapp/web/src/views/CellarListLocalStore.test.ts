@@ -216,7 +216,8 @@ describe('CellarListView in Offline Mode', () => {
     await pullWines()
     await settle()
 
-    expect(listText(wrapper)).toContain('Ready')
+    // The list follows the store asynchronously: wait for it instead of a fixed number of ticks.
+    await vi.waitFor(() => expect(listText(wrapper)).toContain('Ready'), { timeout: 5000 })
   })
 
   itOfflineOnly('filters by meal for an appellation and color never opened on this device', async () => {
